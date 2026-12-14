@@ -115,7 +115,7 @@
                   <i class="bi bi-clock-history"></i>
                 </span>
               </div>
-              <div class="fs-2 fw-bold text-dark">{{ applications.filter(a => a.status === 'pending').length }} <span class="fs-6 fw-normal text-muted">รายการ</span></div>
+              <div class="fs-2 fw-bold text-dark">{{ applications.filter(a => a.status !== 'accepted' && a.status !== 'rejected').length }} <span class="fs-6 fw-normal text-muted">รายการ</span></div>
             </div>
           </div>
 
