@@ -225,72 +225,13 @@ onMounted(() => {
         </div>
       </div>
     </section>
-    <!-- How It Works Section (Style 1: Full-width tinted background + Header) -->
-    <section class="py-4 border-bottom" style="background-color: #f8fafc; border-color: #e2e8f0 !important;">
-      <div class="container py-2">
-        <div class="text-center mb-4">
-          <span class="badge rounded-pill px-3 py-1 mb-2 fw-medium bg-white shadow-sm" style="color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 0.78rem;">
-            <i class="bi bi-stars me-1"></i>เริ่มต้นง่ายๆ ไม่ยุ่งยาก
-          </span>
-          <h4 class="fw-bold mb-1" style="color: #0f172a;">สมัครงานกับ JobHub ใน 3 ขั้นตอน</h4>
-          <p class="text-muted small mb-0">เชื่อมต่อนักศึกษาและคนหางานกับบริษัทชั้นนำได้รวดเร็วในไม่กี่คลิก</p>
-        </div>
-
-        <div class="row g-3">
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 44px; height: 44px; background: linear-gradient(135deg, #2563eb, #1d4ed8);">
-                  <i class="bi bi-search fs-5"></i>
-                </div>
-                <span class="fw-bold fs-3" style="color: #cbd5e1;">01</span>
-              </div>
-              <h6 class="fw-bold text-dark mb-1">ค้นหาตำแหน่งที่ใช่</h6>
-              <p class="text-muted small mb-0" style="line-height: 1.55;">
-                เลือกกรองตามประเภทงาน พื้นที่จังหวัดสกลนคร หรือทั่วประเทศ พร้อมบันทึกตำแหน่งที่สนใจไว้เปรียบเทียบได้
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 44px; height: 44px; background: linear-gradient(135deg, #10b981, #059669);">
-                  <i class="bi bi-file-earmark-arrow-up-fill fs-5"></i>
-                </div>
-                <span class="fw-bold fs-3" style="color: #cbd5e1;">02</span>
-              </div>
-              <h6 class="fw-bold text-dark mb-1">อัปโหลด Resume & กดสมัคร</h6>
-              <p class="text-muted small mb-0" style="line-height: 1.55;">
-                กรอกข้อมูลแนะนำตัวสั้นๆ และแนบไฟล์ PDF Resume ยื่นสมัครตรงถึงฝ่ายบุคคลของบริษัทได้ทันทีใน 1 นาที
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 44px; height: 44px; background: linear-gradient(135deg, #f59e0b, #d97706);">
-                  <i class="bi bi-check2-circle fs-5"></i>
-                </div>
-                <span class="fw-bold fs-3" style="color: #cbd5e1;">03</span>
-              </div>
-              <h6 class="fw-bold text-dark mb-1">ติดตามสถานะ & รอสัมภาษณ์</h6>
-              <p class="text-muted small mb-0" style="line-height: 1.55;">
-                ตรวจสอบสถานะใบสมัครแบบเรียลไทม์ผ่านเมนูประวัติการสมัครงาน รู้ผลไว ไม่พลาดทุกโอกาสสำคัญ
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End How It Works Section -->
+    
 
     
 
 
     <!-- Floating Search & Filter Box -->
-    <div class="container" style="">
+    <div class="container position-relative" style="margin-top: -28px; z-index: 10;">
       <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border-color: #e2e8f0 !important;">
         <div class="row g-2 align-items-center">
           <div class="col-md-6">
@@ -398,6 +339,47 @@ onMounted(() => {
       </div>
     </div>
 
+    
+    <!-- Compact 3-Step Strip (โปร่งสบายตา ไม่ซ้อนกล่องซ้ำซ้อน) -->
+    <div class="container mt-4 mb-2">
+      <div class="row g-3 py-2 px-1">
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="width: 40px; height: 40px; background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+              <i class="bi bi-search"></i>
+            </div>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">1. ค้นหาตำแหน่งที่ใช่</div>
+              <div class="text-muted" style="font-size: 0.78rem;">กรองตามประเภทงานและพื้นที่ที่ต้องการ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="width: 40px; height: 40px; background: linear-gradient(135deg, #10b981, #059669);">
+              <i class="bi bi-file-earmark-arrow-up-fill"></i>
+            </div>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">2. อัปโหลด Resume & กดสมัคร</div>
+              <div class="text-muted" style="font-size: 0.78rem;">แนบ PDF ยื่นตรงถึงบริษัทได้ใน 1 นาที</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="width: 40px; height: 40px; background: linear-gradient(135deg, #f59e0b, #d97706);">
+              <i class="bi bi-check2-circle"></i>
+            </div>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">3. ติดตามสถานะ & รอสัมภาษณ์</div>
+              <div class="text-muted" style="font-size: 0.78rem;">เช็กความคืบหน้าใบสมัครได้ตลอดเวลา</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Job Listings Grid -->
     <div class="container py-5">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
