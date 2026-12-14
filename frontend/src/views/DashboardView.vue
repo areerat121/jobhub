@@ -1,25 +1,25 @@
 <template>
   <div class="d-flex min-vh-100" style="background-color: #e8f0fe; color: #0f172a;">
-    <!-- JobHub Rich Blue Left Sidebar -->
-    <aside class="d-none d-lg-flex flex-column justify-content-between p-3 border-end" style="width: 255px; flex-shrink: 0; background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%); border-color: #bfdbfe !important;">
+    <!-- Deep Royal Blue Left Sidebar (Darker Contrast) -->
+    <aside class="d-none d-lg-flex flex-column justify-content-between p-3" style="width: 255px; flex-shrink: 0; background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%); color: #ffffff; box-shadow: 4px 0 15px rgba(15, 23, 42, 0.08);">
       <div>
         <!-- Brand Header -->
         <div class="d-flex align-items-center gap-2 px-2 py-2 mb-4">
-          <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 36px; height: 36px; background-color: #1d4ed8;">
+          <div class="rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; background-color: #3b82f6; color: #ffffff;">
             <i class="bi bi-briefcase-fill"></i>
           </div>
           <div>
-            <div class="fw-bold" style="font-size: 1.08rem; color: #1e3a8a; letter-spacing: -0.01em;">JobHub</div>
-            <div style="font-size: 0.72rem; color: #3b82f6; font-weight: 500;">ระบบจัดการหลังบ้าน</div>
+            <div class="fw-bold text-white" style="font-size: 1.08rem; letter-spacing: -0.01em;">JobHub</div>
+            <div style="font-size: 0.72rem; color: #93c5fd; font-weight: 500;">ระบบจัดการหลังบ้าน</div>
           </div>
         </div>
 
-        <div class="fw-bold px-2 mb-2" style="font-size: 0.72rem; color: #3b82f6; letter-spacing: 0.04em;">เมนูจัดการ</div>
+        <div class="fw-semibold px-2 mb-2" style="font-size: 0.72rem; color: #93c5fd; letter-spacing: 0.05em;">เมนูจัดการ</div>
         <nav class="nav flex-column gap-1">
           <button
             @click="activeTab = 'overview'"
             class="btn text-start d-flex align-items-center gap-2 px-3 py-2 rounded-3 border-0"
-            :style="activeTab === 'overview' ? 'background-color: #1d4ed8; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);' : 'color: #1e3a8a; background: transparent; font-weight: 500;'"
+            :style="activeTab === 'overview' ? 'background-color: #2563eb; color: #ffffff; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);' : 'color: #dbeafe; background: transparent; font-weight: 500;'"
           >
             <i class="bi bi-grid-fill"></i>
             <span>ภาพรวมระบบ</span>
@@ -28,26 +28,26 @@
           <button
             @click="activeTab = 'jobs'"
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 border-0"
-            :style="activeTab === 'jobs' ? 'background-color: #1d4ed8; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);' : 'color: #1e3a8a; background: transparent; font-weight: 500;'"
+            :style="activeTab === 'jobs' ? 'background-color: #2563eb; color: #ffffff; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);' : 'color: #dbeafe; background: transparent; font-weight: 500;'"
           >
             <span><i class="bi bi-briefcase-fill me-2"></i>ประกาศรับสมัครงาน</span>
-            <span class="badge rounded-pill" :style="activeTab === 'jobs' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: #bfdbfe; color: #1e3a8a;'">{{ jobs.length }}</span>
+            <span class="badge rounded-pill" :style="activeTab === 'jobs' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: rgba(255,255,255,0.15); color: #ffffff;'">{{ jobs.length }}</span>
           </button>
 
           <button
             @click="activeTab = 'applications'"
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 border-0"
-            :style="activeTab === 'applications' ? 'background-color: #1d4ed8; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);' : 'color: #1e3a8a; background: transparent; font-weight: 500;'"
+            :style="activeTab === 'applications' ? 'background-color: #2563eb; color: #ffffff; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);' : 'color: #dbeafe; background: transparent; font-weight: 500;'"
           >
             <span><i class="bi bi-file-earmark-text-fill me-2"></i>ใบสมัครงาน</span>
-            <span class="badge rounded-pill" :style="activeTab === 'applications' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: #bfdbfe; color: #1e3a8a;'">{{ applications.length }}</span>
+            <span class="badge rounded-pill" :style="activeTab === 'applications' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: rgba(255,255,255,0.15); color: #ffffff;'">{{ applications.length }}</span>
           </button>
 
-          <div class="fw-bold px-2 mb-2 mt-4" style="font-size: 0.72rem; color: #3b82f6; letter-spacing: 0.04em;">ผู้ดูแลระบบ</div>
+          <div class="fw-semibold px-2 mb-2 mt-4" style="font-size: 0.72rem; color: #93c5fd; letter-spacing: 0.05em;">ผู้ดูแลระบบ</div>
           <router-link
             to="/users"
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 text-decoration-none"
-            style="color: #1e3a8a; font-weight: 500;"
+            style="color: #dbeafe; font-weight: 500;"
           >
             <span><i class="bi bi-people-fill me-2"></i>จัดการผู้ใช้งาน</span>
             <i class="bi bi-chevron-right small opacity-75"></i>
@@ -56,7 +56,7 @@
           <router-link
             to="/"
             class="btn text-start d-flex align-items-center px-3 py-2 rounded-3 text-decoration-none"
-            style="color: #1e3a8a; font-weight: 500;"
+            style="color: #dbeafe; font-weight: 500;"
           >
             <i class="bi bi-box-arrow-up-right me-2"></i>ไปหน้าเว็บหางาน
           </router-link>
@@ -64,18 +64,18 @@
       </div>
 
       <!-- User & Logout Footer -->
-      <div class="pt-3" style="border-top: 1px solid #bfdbfe;">
-        <div class="d-flex align-items-center justify-content-between px-2 py-2 rounded-3" style="background-color: rgba(255, 255, 255, 0.7); border: 1px solid #bfdbfe;">
+      <div class="pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.15);">
+        <div class="d-flex align-items-center justify-content-between px-2 py-2 rounded-3" style="background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);">
           <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background-color: #1d4ed8;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background-color: #3b82f6;">
               <i class="bi bi-person-fill"></i>
             </div>
             <div>
-              <div class="fw-bold" style="font-size: 0.82rem; color: #1e3a8a;">ผู้ดูแลระบบ</div>
-              <div style="font-size: 0.7rem; color: #2563eb; font-weight: 600;">SuperAdmin</div>
+              <div class="fw-semibold text-white" style="font-size: 0.82rem;">ผู้ดูแลระบบ</div>
+              <div style="font-size: 0.7rem; color: #93c5fd; font-weight: 500;">SuperAdmin</div>
             </div>
           </div>
-          <button @click="logout" class="btn btn-sm rounded-3 bg-white text-danger border shadow-sm" title="ออกจากระบบ">
+          <button @click="logout" class="btn btn-sm rounded-3 border-0" style="background-color: rgba(239, 68, 68, 0.2); color: #fca5a5;" title="ออกจากระบบ">
             <i class="bi bi-box-arrow-right"></i>
           </button>
         </div>
