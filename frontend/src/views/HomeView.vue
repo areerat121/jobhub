@@ -198,7 +198,65 @@ onMounted(() => {
           </div>
 
           <div class="col-lg-4">
-            <div class="bg-white rounded-4 p-4 shadow-sm border" style="border-color: #bfdbfe !important;">
+                    <!-- How It Works Section (ย้ายมาไว้ใต้แบนเนอร์ เหนือกล่องค้นหา) -->
+        <div class="mt-4 pt-3 mb-4">
+          <div class="text-center mb-4">
+            <span class="badge rounded-pill px-3 py-2 mb-2 fw-medium bg-white shadow-sm" style="color: #1d4ed8; border: 1px solid #bfdbfe;">
+              <i class="bi bi-stars me-1"></i>เริ่มต้นง่ายๆ ไม่ยุ่งยาก
+            </span>
+            <h3 class="fw-bold mb-2" style="color: #0f172a;">สมัครงานกับ JobHub ใน 3 ขั้นตอน</h3>
+            <p class="text-muted small mb-0">ออกแบบมาเพื่อให้นักศึกษาและคนหางานเชื่อมต่อกับบริษัทชั้นนำได้รวดเร็วที่สุด</p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                    <i class="bi bi-search fs-4"></i>
+                  </div>
+                  <span class="fw-bold fs-2" style="color: #cbd5e1;">01</span>
+                </div>
+                <h5 class="fw-bold text-dark mb-2">ค้นหาตำแหน่งที่ใช่</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">
+                  เลือกกรองตามประเภทงาน พื้นที่จังหวัดสกลนคร หรือทั่วประเทศ พร้อมบันทึกตำแหน่งที่สนใจไว้เปรียบเทียบได้
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #10b981, #059669);">
+                    <i class="bi bi-file-earmark-arrow-up-fill fs-4"></i>
+                  </div>
+                  <span class="fw-bold fs-2" style="color: #cbd5e1;">02</span>
+                </div>
+                <h5 class="fw-bold text-dark mb-2">อัปโหลด Resume & กดสมัคร</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">
+                  กรอกข้อมูลแนะนำตัวสั้นๆ และแนบไฟล์ PDF Resume ยื่นสมัครตรงถึงฝ่ายบุคคลของบริษัทได้ทันทีใน 1 นาที
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    <i class="bi bi-check2-circle fs-4"></i>
+                  </div>
+                  <span class="fw-bold fs-2" style="color: #cbd5e1;">03</span>
+                </div>
+                <h5 class="fw-bold text-dark mb-2">ติดตามสถานะ & รอสัมภาษณ์</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">
+                  ตรวจสอบสถานะใบสมัครแบบเรียลไทม์ผ่านเมนูประวัติการสมัครงาน รู้ผลไว ไม่พลาดทุกโอกาสสำคัญ
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End How It Works Hero -->
+<div class="bg-white rounded-4 p-4 shadow-sm border" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center mb-3">
                 <div class="rounded-3 p-2 me-3 d-flex align-items-center justify-content-center" style="background: #fef3c7; color: #d97706; width: 44px; height: 44px;">
                   <i class="bi bi-lightning-charge-fill fs-4"></i>
@@ -464,65 +522,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- How It Works Section (3 Steps) -->
-    <section class="py-5 bg-white border-top" style="border-color: #e2e8f0 !important;">
-      <div class="container py-2">
-        <div class="text-center mb-5">
-          <span class="badge rounded-pill px-3 py-2 mb-2 fw-medium" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
-            <i class="bi bi-stars me-1"></i>เริ่มต้นง่ายๆ ไม่ยุ่งยาก
-          </span>
-          <h3 class="fw-bold mb-2" style="color: #0f172a;">สมัครงานกับ JobHub ใน 3 ขั้นตอน</h3>
-          <p class="text-muted small mb-0">ออกแบบมาเพื่อให้นักศึกษาและคนหางานเชื่อมต่อกับบริษัทชั้นนำได้รวดเร็วที่สุด</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded-4 border bg-light position-relative step-card" style="border-color: #e2e8f0 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #2563eb, #1d4ed8);">
-                  <i class="bi bi-search fs-4"></i>
-                </div>
-                <span class="fw-bold fs-2" style="color: #cbd5e1;">01</span>
-              </div>
-              <h5 class="fw-bold text-dark mb-2">ค้นหาตำแหน่งที่ใช่</h5>
-              <p class="text-muted small mb-0" style="line-height: 1.6;">
-                เลือกกรองตามประเภทงาน พื้นที่จังหวัดสกลนคร หรือทั่วประเทศ พร้อมบันทึกตำแหน่งที่สนใจไว้เปรียบเทียบได้
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded-4 border bg-light position-relative step-card" style="border-color: #e2e8f0 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #10b981, #059669);">
-                  <i class="bi bi-file-earmark-arrow-up-fill fs-4"></i>
-                </div>
-                <span class="fw-bold fs-2" style="color: #cbd5e1;">02</span>
-              </div>
-              <h5 class="fw-bold text-dark mb-2">อัปโหลด Resume & กดสมัคร</h5>
-              <p class="text-muted small mb-0" style="line-height: 1.6;">
-                กรอกข้อมูลแนะนำตัวสั้นๆ และแนบไฟล์ PDF Resume ยื่นสมัครตรงถึงฝ่ายบุคคลของบริษัทได้ทันทีใน 1 นาที
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="h-100 p-4 rounded-4 border bg-light position-relative step-card" style="border-color: #e2e8f0 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #f59e0b, #d97706);">
-                  <i class="bi bi-check2-circle fs-4"></i>
-                </div>
-                <span class="fw-bold fs-2" style="color: #cbd5e1;">03</span>
-              </div>
-              <h5 class="fw-bold text-dark mb-2">ติดตามสถานะ & รอสัมภาษณ์</h5>
-              <p class="text-muted small mb-0" style="line-height: 1.6;">
-                ตรวจสอบสถานะใบสมัครแบบเรียลไทม์ผ่านเมนูประวัติการสมัครงาน รู้ผลไว ไม่พลาดทุกโอกาสสำคัญ
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    
   </div>
 </template>
 
