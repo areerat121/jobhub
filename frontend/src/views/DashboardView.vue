@@ -297,42 +297,71 @@
 
         <!-- ================= TAB 2: JOBS ================= -->
         <div v-if="activeTab === 'jobs'">
-          <div class="bg-white p-3 rounded-4 border shadow-sm mb-3" style="border-color: #bfdbfe !important;">
-            <div class="row g-2 align-items-center">
-              <div class="col-lg-4">
+          <div class="bg-white p-3 p-md-4 rounded-4 border shadow-sm mb-3" style="border-color: #bfdbfe !important;">
+            <!-- แถวที่ 1: ช่องค้นหา + กล่องสวิตช์เลือกสถานะ เปิด/ปิดรับสมัคร -->
+            <div class="row g-3 align-items-center">
+              <div class="col-lg-6">
                 <div class="input-group">
-                  <span class="input-group-text bg-transparent border-end-0 text-primary"><i class="bi bi-search"></i></span>
-                  <input v-model="searchQuery" type="text" class="form-control border-start-0" placeholder="ค้นหาตำแหน่งงาน, บริษัท หรือจังหวัด...">
+                  <span class="input-group-text bg-light border-end-0 text-primary"><i class="bi bi-search"></i></span>
+                  <input v-model="searchQuery" type="text" class="form-control bg-light border-start-0" placeholder="ค้นหาตำแหน่งงาน, ชื่อบริษัท หรือจังหวัด...">
                 </div>
               </div>
-              <div class="col-lg-8 d-flex flex-wrap justify-content-lg-end align-items-center gap-1">
-                <!-- ตัวกรองสถานะ เปิด/ปิดรับสมัคร -->
-                <div class="d-flex flex-wrap gap-1 pe-lg-2 me-lg-1" style="border-right: 1px solid #e2e8f0;">
-                  <button @click="filterStatus = 'all'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterStatus === 'all' ? 'background-color: #1e3a8a; color: #fff;' : 'background-color: #f8fafc; color: #475569; border: 1px solid #e2e8f0;'">
-                    ทุกสถานะ ({{ jobs.length }})
+
+              <div class="col-lg-6 d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                <span class="small fw-semibold text-muted">สถานะ:</span>
+                <div class="p-1 rounded-3 d-inline-flex gap-1" style="background-color: #f1f5f9; border: 1px solid #e2e8f0;">
+                  <button
+                    @click="filterStatus = 'all'"
+                    class="btn btn-sm rounded-2 px-3 py-1 border-0"
+                    :style="filterStatus === 'all' ? 'background-color: #ffffff; color: #1e3a8a; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);' : 'background: transparent; color: #64748b;'"
+                  >
+                    ทั้งหมด ({{ jobs.length }})
                   </button>
-                  <button @click="filterStatus = 'open'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterStatus === 'open' ? 'background-color: #16a34a; color: #fff;' : 'background-color: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;'">
-                    เปิดรับ ({{ openJobsCount }})
+                  <button
+                    @click="filterStatus = 'open'"
+                    class="btn btn-sm rounded-2 px-3 py-1 border-0 d-flex align-items-center gap-1"
+                    :style="filterStatus === 'open' ? 'background-color: #16a34a; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(22,163,74,0.25);' : 'background: transparent; color: #15803d;'"
+                  >
+                    <span class="rounded-circle d-inline-block" style="width: 7px; height: 7px;" :style="filterStatus === 'open' ? 'background-color: #fff;' : 'background-color: #16a34a;'"></span>
+                    เปิดรับสมัคร ({{ openJobsCount }})
                   </button>
-                  <button @click="filterStatus = 'closed'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterStatus === 'closed' ? 'background-color: #475569; color: #fff;' : 'background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;'">
-                    ปิดรับ ({{ closedJobsCount }})
+                  <button
+                    @click="filterStatus = 'closed'"
+                    class="btn btn-sm rounded-2 px-3 py-1 border-0 d-flex align-items-center gap-1"
+                    :style="filterStatus === 'closed' ? 'background-color: #475569; color: #ffffff; font-weight: 600;' : 'background: transparent; color: #64748b;'"
+                  >
+                    <span class="rounded-circle d-inline-block" style="width: 7px; height: 7px;" :style="filterStatus === 'closed' ? 'background-color: #fff;' : 'background-color: #94a3b8;'"></span>
+                    ปิดรับสมัคร ({{ closedJobsCount }})
                   </button>
                 </div>
+              </div>
+            </div>
 
-                <!-- ตัวกรองประเภทงาน -->
-                <button @click="filterType = 'all'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterType === 'all' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
-                  ทุกประเภท
+            <!-- แถวที่ 2: แยกหมวดหมู่ประเภทงานชัดเจน -->
+            <div class="mt-3 pt-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-top: 1px solid #f1f5f9;">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-semibold text-muted me-1">ประเภทงาน:</span>
+                <button @click="filterType = 'all'" class="btn btn-sm rounded-pill px-3 fw-medium" :style="filterType === 'all' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
+                  ทุกประเภท ({{ jobs.length }})
                 </button>
-                <button @click="filterType = 'full-time'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterType === 'full-time' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
+                <button @click="filterType = 'full-time'" class="btn btn-sm rounded-pill px-3 fw-medium" :style="filterType === 'full-time' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
                   งานประจำ ({{ fullTimeCount }})
                 </button>
-                <button @click="filterType = 'internship'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterType === 'internship' ? 'background-color: #16a34a; color: #fff;' : 'background-color: #f0fdf4; color: #15803d;'">
-                  ฝึกงาน ({{ internCount }})
+                <button @click="filterType = 'internship'" class="btn btn-sm rounded-pill px-3 fw-medium" :style="filterType === 'internship' ? 'background-color: #16a34a; color: #fff;' : 'background-color: #f0fdf4; color: #15803d;'">
+                  นักศึกษาฝึกงาน ({{ internCount }})
                 </button>
-                <button @click="filterType = 'part-time'" class="btn btn-sm rounded-3 px-2 fw-medium" :style="filterType === 'part-time' ? 'background-color: #d97706; color: #fff;' : 'background-color: #fffbeb; color: #b45309;'">
+                <button @click="filterType = 'part-time'" class="btn btn-sm rounded-pill px-3 fw-medium" :style="filterType === 'part-time' ? 'background-color: #d97706; color: #fff;' : 'background-color: #fffbeb; color: #b45309;'">
                   พาร์ทไทม์ ({{ partTimeCount }})
                 </button>
               </div>
+
+              <button
+                v-if="searchQuery || filterStatus !== 'all' || filterType !== 'all'"
+                @click="searchQuery = ''; filterStatus = 'all'; filterType = 'all'"
+                class="btn btn-sm btn-link text-decoration-none text-muted p-0"
+              >
+                <i class="bi bi-x-circle me-1"></i>ล้างตัวกรอง
+              </button>
             </div>
           </div>
 
