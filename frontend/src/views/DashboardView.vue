@@ -1,97 +1,97 @@
 <template>
-  <div class="d-flex min-vh-100" style="background-color: #f1f5f9; color: #0f172a;">
-    <!-- Modern Dark Slate Left Sidebar -->
-    <aside class="d-none d-lg-flex flex-column justify-content-between p-3" style="width: 255px; flex-shrink: 0; background-color: #0f172a; color: #f8fafc;">
+  <div class="d-flex min-vh-100" style="background-color: #e8f0fe; color: #0f172a;">
+    <!-- JobHub Rich Blue Left Sidebar -->
+    <aside class="d-none d-lg-flex flex-column justify-content-between p-3 border-end" style="width: 255px; flex-shrink: 0; background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%); border-color: #bfdbfe !important;">
       <div>
         <!-- Brand Header -->
         <div class="d-flex align-items-center gap-2 px-2 py-2 mb-4">
-          <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 36px; height: 36px; background-color: #4f46e5;">
+          <div class="rounded-3 d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 36px; height: 36px; background-color: #1d4ed8;">
             <i class="bi bi-briefcase-fill"></i>
           </div>
           <div>
-            <div class="fw-bold text-white" style="font-size: 1.05rem; letter-spacing: -0.01em;">JobHub</div>
-            <div style="font-size: 0.72rem; color: #94a3b8;">ระบบจัดการหลังบ้าน</div>
+            <div class="fw-bold" style="font-size: 1.08rem; color: #1e3a8a; letter-spacing: -0.01em;">JobHub</div>
+            <div style="font-size: 0.72rem; color: #3b82f6; font-weight: 500;">ระบบจัดการหลังบ้าน</div>
           </div>
         </div>
 
-        <div class="fw-semibold px-2 mb-2" style="font-size: 0.72rem; color: #64748b; letter-spacing: 0.05em;">เมนูจัดการ</div>
+        <div class="fw-bold px-2 mb-2" style="font-size: 0.72rem; color: #3b82f6; letter-spacing: 0.04em;">เมนูจัดการ</div>
         <nav class="nav flex-column gap-1">
           <button
             @click="activeTab = 'overview'"
             class="btn text-start d-flex align-items-center gap-2 px-3 py-2 rounded-3 border-0"
-            :style="activeTab === 'overview' ? 'background-color: #4f46e5; color: #ffffff; font-weight: 600;' : 'color: #cbd5e1; background: transparent;'"
+            :style="activeTab === 'overview' ? 'background-color: #1d4ed8; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);' : 'color: #1e3a8a; background: transparent; font-weight: 500;'"
           >
-            <i class="bi bi-grid"></i>
+            <i class="bi bi-grid-fill"></i>
             <span>ภาพรวมระบบ</span>
           </button>
 
           <button
             @click="activeTab = 'jobs'"
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 border-0"
-            :style="activeTab === 'jobs' ? 'background-color: #4f46e5; color: #ffffff; font-weight: 600;' : 'color: #cbd5e1; background: transparent;'"
+            :style="activeTab === 'jobs' ? 'background-color: #1d4ed8; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);' : 'color: #1e3a8a; background: transparent; font-weight: 500;'"
           >
-            <span><i class="bi bi-briefcase me-2"></i>ประกาศรับสมัครงาน</span>
-            <span class="badge rounded-pill fw-normal" :style="activeTab === 'jobs' ? 'background-color: rgba(255,255,255,0.2); color: #ffffff;' : 'background-color: #1e293b; color: #94a3b8;'">{{ jobs.length }}</span>
+            <span><i class="bi bi-briefcase-fill me-2"></i>ประกาศรับสมัครงาน</span>
+            <span class="badge rounded-pill" :style="activeTab === 'jobs' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: #bfdbfe; color: #1e3a8a;'">{{ jobs.length }}</span>
           </button>
 
           <button
             @click="activeTab = 'applications'"
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 border-0"
-            :style="activeTab === 'applications' ? 'background-color: #4f46e5; color: #ffffff; font-weight: 600;' : 'color: #cbd5e1; background: transparent;'"
+            :style="activeTab === 'applications' ? 'background-color: #1d4ed8; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);' : 'color: #1e3a8a; background: transparent; font-weight: 500;'"
           >
-            <span><i class="bi bi-file-earmark-text me-2"></i>ใบสมัครงาน</span>
-            <span class="badge rounded-pill fw-normal" :style="activeTab === 'applications' ? 'background-color: rgba(255,255,255,0.2); color: #ffffff;' : 'background-color: #1e293b; color: #94a3b8;'">{{ applications.length }}</span>
+            <span><i class="bi bi-file-earmark-text-fill me-2"></i>ใบสมัครงาน</span>
+            <span class="badge rounded-pill" :style="activeTab === 'applications' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: #bfdbfe; color: #1e3a8a;'">{{ applications.length }}</span>
           </button>
 
-          <div class="fw-semibold px-2 mb-2 mt-4" style="font-size: 0.72rem; color: #64748b; letter-spacing: 0.05em;">ผู้ดูแลระบบ</div>
+          <div class="fw-bold px-2 mb-2 mt-4" style="font-size: 0.72rem; color: #3b82f6; letter-spacing: 0.04em;">ผู้ดูแลระบบ</div>
           <router-link
             to="/users"
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 text-decoration-none"
-            style="color: #cbd5e1;"
+            style="color: #1e3a8a; font-weight: 500;"
           >
-            <span><i class="bi bi-people me-2"></i>จัดการผู้ใช้งาน</span>
-            <i class="bi bi-chevron-right small opacity-50"></i>
+            <span><i class="bi bi-people-fill me-2"></i>จัดการผู้ใช้งาน</span>
+            <i class="bi bi-chevron-right small opacity-75"></i>
           </router-link>
 
           <router-link
             to="/"
             class="btn text-start d-flex align-items-center px-3 py-2 rounded-3 text-decoration-none"
-            style="color: #cbd5e1;"
+            style="color: #1e3a8a; font-weight: 500;"
           >
             <i class="bi bi-box-arrow-up-right me-2"></i>ไปหน้าเว็บหางาน
           </router-link>
         </nav>
       </div>
 
-      <!-- Dark Slate User & Logout Footer -->
-      <div class="pt-3" style="border-top: 1px solid #1e293b;">
-        <div class="d-flex align-items-center justify-content-between px-2">
+      <!-- User & Logout Footer -->
+      <div class="pt-3" style="border-top: 1px solid #bfdbfe;">
+        <div class="d-flex align-items-center justify-content-between px-2 py-2 rounded-3" style="background-color: rgba(255, 255, 255, 0.7); border: 1px solid #bfdbfe;">
           <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 34px; height: 34px; background-color: #1e293b; border: 1px solid #334155;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background-color: #1d4ed8;">
               <i class="bi bi-person-fill"></i>
             </div>
             <div>
-              <div class="fw-semibold text-white" style="font-size: 0.82rem;">ผู้ดูแลระบบ</div>
-              <div style="font-size: 0.7rem; color: #94a3b8;">SuperAdmin</div>
+              <div class="fw-bold" style="font-size: 0.82rem; color: #1e3a8a;">ผู้ดูแลระบบ</div>
+              <div style="font-size: 0.7rem; color: #2563eb; font-weight: 600;">SuperAdmin</div>
             </div>
           </div>
-          <button @click="logout" class="btn btn-sm rounded-3" style="background-color: #1e293b; color: #f87171; border: 1px solid #334155;" title="ออกจากระบบ">
+          <button @click="logout" class="btn btn-sm rounded-3 bg-white text-danger border shadow-sm" title="ออกจากระบบ">
             <i class="bi bi-box-arrow-right"></i>
           </button>
         </div>
       </div>
     </aside>
 
-    <!-- Main Workspace (Cool Slate #f1f5f9) -->
+    <!-- Main Workspace (Rich Soft Blue #e8f0fe) -->
     <main class="flex-grow-1 p-4 p-lg-5" style="overflow-x: hidden;">
       <div class="container-fluid px-0" style="max-width: 1180px;">
         <!-- Page Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2">
           <div>
-            <h4 class="fw-bold mb-1" style="color: #0f172a; letter-spacing: -0.02em;">
+            <h4 class="fw-bold mb-1" style="color: #1e3a8a; letter-spacing: -0.02em;">
               {{ activeTab === 'overview' ? 'ภาพรวมระบบ' : activeTab === 'jobs' ? 'ประกาศรับสมัครงาน' : 'ใบสมัครงานทั้งหมด' }}
             </h4>
-            <p class="small mb-0" style="color: #64748b;">
+            <p class="small mb-0" style="color: #475569;">
               {{ activeTab === 'overview' ? 'สรุปข้อมูลตำแหน่งงานและความคืบหน้าการพิจารณาใบสมัคร' : activeTab === 'jobs' ? 'จัดการรายละเอียดตำแหน่งงานและสถานะการเปิดรับสมัคร' : 'ตรวจสอบเอกสารและอัปเดตผลการคัดเลือกผู้สมัคร' }}
             </p>
           </div>
@@ -99,64 +99,64 @@
           <div class="d-flex align-items-center gap-2">
             <!-- Mobile Navigation -->
             <div class="btn-group d-lg-none">
-              <button @click="activeTab = 'overview'" class="btn btn-sm" :style="activeTab === 'overview' ? 'background-color: #4f46e5; color: #fff;' : 'background-color: #fff; color: #475569; border: 1px solid #cbd5e1;'">ภาพรวม</button>
-              <button @click="activeTab = 'jobs'" class="btn btn-sm" :style="activeTab === 'jobs' ? 'background-color: #4f46e5; color: #fff;' : 'background-color: #fff; color: #475569; border: 1px solid #cbd5e1;'">งาน</button>
-              <button @click="activeTab = 'applications'" class="btn btn-sm" :style="activeTab === 'applications' ? 'background-color: #4f46e5; color: #fff;' : 'background-color: #fff; color: #475569; border: 1px solid #cbd5e1;'">ใบสมัคร</button>
+              <button @click="activeTab = 'overview'" class="btn btn-sm" :style="activeTab === 'overview' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #fff; color: #1e3a8a; border: 1px solid #bfdbfe;'">ภาพรวม</button>
+              <button @click="activeTab = 'jobs'" class="btn btn-sm" :style="activeTab === 'jobs' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #fff; color: #1e3a8a; border: 1px solid #bfdbfe;'">งาน</button>
+              <button @click="activeTab = 'applications'" class="btn btn-sm" :style="activeTab === 'applications' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #fff; color: #1e3a8a; border: 1px solid #bfdbfe;'">ใบสมัคร</button>
             </div>
 
-            <button @click="openCreateModal" class="btn text-white fw-medium rounded-3 px-3 py-2 shadow-sm" style="background-color: #4f46e5; font-size: 0.9rem;">
+            <button @click="openCreateModal" class="btn text-white fw-semibold rounded-3 px-3 py-2 shadow-sm" style="background-color: #1d4ed8; font-size: 0.9rem;">
               <i class="bi bi-plus-lg me-1"></i> ลงประกาศงานใหม่
             </button>
           </div>
         </div>
 
-        <!-- 4 KPI Metric Cards with Indigo Accents -->
+        <!-- 4 KPI Cards with Blue Borders -->
         <div class="row g-3 mb-4">
           <div class="col-6 col-xl-3">
-            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #e2e8f0 !important;">
+            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small fw-medium" style="color: #64748b;">งานที่เปิดรับสมัคร</span>
-                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #eef2ff; color: #4f46e5;">
-                  <i class="bi bi-briefcase"></i>
+                <span class="small fw-semibold" style="color: #475569;">งานที่เปิดรับสมัคร</span>
+                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background-color: #dbeafe; color: #1d4ed8;">
+                  <i class="bi bi-briefcase-fill"></i>
                 </span>
               </div>
-              <div class="fs-3 fw-bold" style="color: #0f172a;">{{ jobs.filter(j => j.status === 'open').length }} <span class="fs-6 fw-normal text-muted">/ {{ jobs.length }}</span></div>
+              <div class="fs-3 fw-bold" style="color: #1e3a8a;">{{ jobs.filter(j => j.status === 'open').length }} <span class="fs-6 fw-normal text-muted">/ {{ jobs.length }}</span></div>
             </div>
           </div>
 
           <div class="col-6 col-xl-3">
-            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #e2e8f0 !important;">
+            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small fw-medium" style="color: #64748b;">ใบสมัครทั้งหมด</span>
-                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #ecfdf5; color: #059669;">
-                  <i class="bi bi-file-earmark-text"></i>
+                <span class="small fw-semibold" style="color: #475569;">ใบสมัครทั้งหมด</span>
+                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background-color: #dcfce7; color: #15803d;">
+                  <i class="bi bi-file-earmark-check-fill"></i>
                 </span>
               </div>
-              <div class="fs-3 fw-bold" style="color: #0f172a;">{{ applications.length }} <span class="fs-6 fw-normal text-muted">รายการ</span></div>
+              <div class="fs-3 fw-bold" style="color: #1e3a8a;">{{ applications.length }} <span class="fs-6 fw-normal text-muted">รายการ</span></div>
             </div>
           </div>
 
           <div class="col-6 col-xl-3">
-            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #e2e8f0 !important;">
+            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small fw-medium" style="color: #64748b;">รอการตรวจสอบ</span>
-                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #fffbeb; color: #d97706;">
-                  <i class="bi bi-clock"></i>
+                <span class="small fw-semibold" style="color: #475569;">รอการตรวจสอบ</span>
+                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background-color: #fef3c7; color: #b45309;">
+                  <i class="bi bi-clock-fill"></i>
                 </span>
               </div>
-              <div class="fs-3 fw-bold" style="color: #0f172a;">{{ pendingCount }} <span class="fs-6 fw-normal text-muted">รายการ</span></div>
+              <div class="fs-3 fw-bold" style="color: #1e3a8a;">{{ pendingCount }} <span class="fs-6 fw-normal text-muted">รายการ</span></div>
             </div>
           </div>
 
           <div class="col-6 col-xl-3">
-            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #e2e8f0 !important;">
+            <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="small fw-medium" style="color: #64748b;">องค์กรที่ร่วมประกาศ</span>
-                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #f1f5f9; color: #334155;">
-                  <i class="bi bi-building"></i>
+                <span class="small fw-semibold" style="color: #475569;">องค์กรที่ร่วมประกาศ</span>
+                <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background-color: #e0e7ff; color: #3730a3;">
+                  <i class="bi bi-building-fill"></i>
                 </span>
               </div>
-              <div class="fs-3 fw-bold" style="color: #0f172a;">{{ new Set(jobs.map(j => j.company_name)).size }} <span class="fs-6 fw-normal text-muted">แห่ง</span></div>
+              <div class="fs-3 fw-bold" style="color: #1e3a8a;">{{ new Set(jobs.map(j => j.company_name)).size }} <span class="fs-6 fw-normal text-muted">แห่ง</span></div>
             </div>
           </div>
         </div>
@@ -166,38 +166,38 @@
           <div class="row g-3 mb-4">
             <!-- Job Types Breakdown -->
             <div class="col-lg-6">
-              <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #e2e8f0 !important;">
+              <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                  <span class="fw-semibold" style="color: #0f172a;">สัดส่วนตำแหน่งงานตามประเภท</span>
-                  <button @click="activeTab = 'jobs'" class="btn btn-link btn-sm text-decoration-none p-0" style="color: #4f46e5;">ดูทั้งหมด</button>
+                  <span class="fw-bold" style="color: #1e3a8a;">สัดส่วนตำแหน่งงานตามประเภท</span>
+                  <button @click="activeTab = 'jobs'" class="btn btn-link btn-sm text-decoration-none fw-medium p-0" style="color: #2563eb;">ดูทั้งหมด</button>
                 </div>
 
                 <div class="mb-3">
                   <div class="d-flex justify-content-between small mb-1">
-                    <span class="text-secondary">งานประจำ</span>
-                    <span class="fw-semibold text-dark">{{ fullTimeCount }} ตำแหน่ง</span>
+                    <span class="text-secondary fw-medium">งานประจำ</span>
+                    <span class="fw-bold" style="color: #1e3a8a;">{{ fullTimeCount }} ตำแหน่ง</span>
                   </div>
-                  <div class="progress rounded-pill" style="height: 7px; background-color: #f1f5f9;">
-                    <div class="progress-bar rounded-pill" style="background-color: #4f46e5;" :style="{ width: (jobs.length ? (fullTimeCount * 100 / jobs.length) : 0) + '%' }"></div>
+                  <div class="progress rounded-pill" style="height: 8px; background-color: #eff6ff;">
+                    <div class="progress-bar rounded-pill" style="background-color: #1d4ed8;" :style="{ width: (jobs.length ? (fullTimeCount * 100 / jobs.length) : 0) + '%' }"></div>
                   </div>
                 </div>
 
                 <div class="mb-3">
                   <div class="d-flex justify-content-between small mb-1">
-                    <span class="text-secondary">นักศึกษาฝึกงาน</span>
-                    <span class="fw-semibold text-dark">{{ internCount }} ตำแหน่ง</span>
+                    <span class="text-secondary fw-medium">นักศึกษาฝึกงาน</span>
+                    <span class="fw-bold" style="color: #15803d;">{{ internCount }} ตำแหน่ง</span>
                   </div>
-                  <div class="progress rounded-pill" style="height: 7px; background-color: #f1f5f9;">
-                    <div class="progress-bar rounded-pill" style="background-color: #059669;" :style="{ width: (jobs.length ? (internCount * 100 / jobs.length) : 0) + '%' }"></div>
+                  <div class="progress rounded-pill" style="height: 8px; background-color: #f0fdf4;">
+                    <div class="progress-bar rounded-pill" style="background-color: #16a34a;" :style="{ width: (jobs.length ? (internCount * 100 / jobs.length) : 0) + '%' }"></div>
                   </div>
                 </div>
 
                 <div>
                   <div class="d-flex justify-content-between small mb-1">
-                    <span class="text-secondary">พาร์ทไทม์</span>
-                    <span class="fw-semibold text-dark">{{ partTimeCount }} ตำแหน่ง</span>
+                    <span class="text-secondary fw-medium">พาร์ทไทม์</span>
+                    <span class="fw-bold" style="color: #b45309;">{{ partTimeCount }} ตำแหน่ง</span>
                   </div>
-                  <div class="progress rounded-pill" style="height: 7px; background-color: #f1f5f9;">
+                  <div class="progress rounded-pill" style="height: 8px; background-color: #fffbeb;">
                     <div class="progress-bar rounded-pill" style="background-color: #d97706;" :style="{ width: (jobs.length ? (partTimeCount * 100 / jobs.length) : 0) + '%' }"></div>
                   </div>
                 </div>
@@ -206,50 +206,50 @@
 
             <!-- Application Status Summary -->
             <div class="col-lg-6">
-              <div class="bg-white p-4 rounded-4 border shadow-sm h-100 d-flex flex-column justify-content-between" style="border-color: #e2e8f0 !important;">
+              <div class="bg-white p-4 rounded-4 border shadow-sm h-100 d-flex flex-column justify-content-between" style="border-color: #bfdbfe !important;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                  <span class="fw-semibold" style="color: #0f172a;">สถานะการพิจารณาผู้สมัคร</span>
-                  <button @click="activeTab = 'applications'" class="btn btn-link btn-sm text-decoration-none p-0" style="color: #4f46e5;">จัดการทั้งหมด</button>
+                  <span class="fw-bold" style="color: #1e3a8a;">สถานะการพิจารณาผู้สมัคร</span>
+                  <button @click="activeTab = 'applications'" class="btn btn-link btn-sm text-decoration-none fw-medium p-0" style="color: #2563eb;">จัดการทั้งหมด</button>
                 </div>
 
                 <div class="row g-3 my-auto">
                   <div class="col-4">
-                    <div class="p-3 rounded-3 border text-center" style="background-color: #f8fafc; border-color: #e2e8f0 !important;">
-                      <div class="fs-4 fw-bold text-dark">{{ pendingCount }}</div>
-                      <div class="small text-muted mt-1"><span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color: #d97706;"></span>รอตรวจสอบ</div>
+                    <div class="p-3 rounded-3 border text-center" style="background-color: #f8fafc; border-color: #dbeafe !important;">
+                      <div class="fs-4 fw-bold" style="color: #1e3a8a;">{{ pendingCount }}</div>
+                      <div class="small text-secondary mt-1"><span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color: #d97706;"></span>รอตรวจสอบ</div>
                     </div>
                   </div>
                   <div class="col-4">
-                    <div class="p-3 rounded-3 border text-center" style="background-color: #f8fafc; border-color: #e2e8f0 !important;">
-                      <div class="fs-4 fw-bold text-dark">{{ acceptedCount }}</div>
-                      <div class="small text-muted mt-1"><span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color: #059669;"></span>ผ่านคัดเลือก</div>
+                    <div class="p-3 rounded-3 border text-center" style="background-color: #f8fafc; border-color: #dbeafe !important;">
+                      <div class="fs-4 fw-bold" style="color: #15803d;">{{ acceptedCount }}</div>
+                      <div class="small text-secondary mt-1"><span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color: #16a34a;"></span>ผ่านคัดเลือก</div>
                     </div>
                   </div>
                   <div class="col-4">
-                    <div class="p-3 rounded-3 border text-center" style="background-color: #f8fafc; border-color: #e2e8f0 !important;">
-                      <div class="fs-4 fw-bold text-dark">{{ rejectedCount }}</div>
-                      <div class="small text-muted mt-1"><span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color: #dc2626;"></span>ไม่ผ่านคัดเลือก</div>
+                    <div class="p-3 rounded-3 border text-center" style="background-color: #f8fafc; border-color: #dbeafe !important;">
+                      <div class="fs-4 fw-bold" style="color: #b91c1c;">{{ rejectedCount }}</div>
+                      <div class="small text-secondary mt-1"><span class="d-inline-block rounded-circle me-1" style="width: 7px; height: 7px; background-color: #dc2626;"></span>ไม่ผ่านคัดเลือก</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center small" style="border-color: #f1f5f9 !important;">
-                  <span class="text-muted">อัตราการผ่านคัดเลือก</span>
-                  <span class="fw-bold" style="color: #4f46e5;">{{ applications.length ? Math.round(acceptedCount * 100 / applications.length) : 0 }}%</span>
+                <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center small" style="border-color: #e2e8f0 !important;">
+                  <span class="text-secondary">อัตราการผ่านคัดเลือก</span>
+                  <span class="fw-bold" style="color: #1d4ed8;">{{ applications.length ? Math.round(acceptedCount * 100 / applications.length) : 0 }}%</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Recent Applications Table -->
-          <div class="bg-white rounded-4 border shadow-sm overflow-hidden" style="border-color: #e2e8f0 !important;">
-            <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center" style="border-color: #f1f5f9 !important;">
-              <span class="fw-semibold" style="color: #0f172a;">ใบสมัครงานล่าสุด</span>
-              <button @click="activeTab = 'applications'" class="btn btn-sm rounded-3 px-3 fw-medium" style="background-color: #eef2ff; color: #4f46e5;">ดูทั้งหมด ({{ applications.length }})</button>
+          <div class="bg-white rounded-4 border shadow-sm overflow-hidden" style="border-color: #bfdbfe !important;">
+            <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center" style="border-color: #e2e8f0 !important;">
+              <span class="fw-bold" style="color: #1e3a8a;">ใบสมัครงานล่าสุด</span>
+              <button @click="activeTab = 'applications'" class="btn btn-sm rounded-3 px-3 fw-semibold" style="background-color: #dbeafe; color: #1d4ed8;">ดูทั้งหมด ({{ applications.length }})</button>
             </div>
             <div class="table-responsive">
               <table class="table align-middle mb-0">
-                <thead style="background-color: #f8fafc; color: #64748b; font-size: 0.8rem;">
+                <thead style="background-color: #f1f5f9; color: #475569; font-size: 0.82rem;">
                   <tr>
                     <th class="ps-4 py-3 fw-semibold border-0">ผู้สมัคร</th>
                     <th class="py-3 fw-semibold border-0">ตำแหน่งงาน</th>
@@ -268,7 +268,7 @@
                       <div class="text-muted small">{{ app.company_name }}</div>
                     </td>
                     <td class="py-3">
-                      <a v-if="app.resume_url" :href="app.resume_url" target="_blank" class="btn btn-sm btn-light border rounded-3 px-3 text-secondary">
+                      <a v-if="app.resume_url" :href="app.resume_url" target="_blank" class="btn btn-sm rounded-3 px-3 fw-medium" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
                         <i class="bi bi-file-earmark-pdf text-danger me-1"></i> ดูเอกสาร
                       </a>
                       <span v-else class="text-muted small">-</span>
@@ -297,35 +297,35 @@
 
         <!-- ================= TAB 2: JOBS ================= -->
         <div v-if="activeTab === 'jobs'">
-          <div class="bg-white p-3 rounded-4 border shadow-sm mb-3" style="border-color: #e2e8f0 !important;">
+          <div class="bg-white p-3 rounded-4 border shadow-sm mb-3" style="border-color: #bfdbfe !important;">
             <div class="row g-2 align-items-center">
               <div class="col-md-5">
                 <div class="input-group">
-                  <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                  <span class="input-group-text bg-transparent border-end-0 text-primary"><i class="bi bi-search"></i></span>
                   <input v-model="searchQuery" type="text" class="form-control border-start-0" placeholder="ค้นหาตำแหน่งงาน, บริษัท หรือจังหวัด...">
                 </div>
               </div>
               <div class="col-md-7 d-flex flex-wrap justify-content-md-end gap-1">
-                <button @click="filterType = 'all'" class="btn btn-sm rounded-3 px-3" :style="filterType === 'all' ? 'background-color: #0f172a; color: #fff;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="filterType = 'all'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="filterType === 'all' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
                   ทั้งหมด ({{ jobs.length }})
                 </button>
-                <button @click="filterType = 'full-time'" class="btn btn-sm rounded-3 px-3" :style="filterType === 'full-time' ? 'background-color: #eef2ff; color: #4f46e5; font-weight: 600;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="filterType = 'full-time'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="filterType === 'full-time' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
                   งานประจำ ({{ fullTimeCount }})
                 </button>
-                <button @click="filterType = 'internship'" class="btn btn-sm rounded-3 px-3" :style="filterType === 'internship' ? 'background-color: #ecfdf5; color: #059669; font-weight: 600;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="filterType = 'internship'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="filterType === 'internship' ? 'background-color: #16a34a; color: #fff;' : 'background-color: #f0fdf4; color: #15803d;'">
                   ฝึกงาน ({{ internCount }})
                 </button>
-                <button @click="filterType = 'part-time'" class="btn btn-sm rounded-3 px-3" :style="filterType === 'part-time' ? 'background-color: #fffbeb; color: #d97706; font-weight: 600;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="filterType = 'part-time'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="filterType === 'part-time' ? 'background-color: #d97706; color: #fff;' : 'background-color: #fffbeb; color: #b45309;'">
                   พาร์ทไทม์ ({{ partTimeCount }})
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="bg-white rounded-4 border shadow-sm overflow-hidden" style="border-color: #e2e8f0 !important;">
+          <div class="bg-white rounded-4 border shadow-sm overflow-hidden" style="border-color: #bfdbfe !important;">
             <div class="table-responsive">
               <table class="table align-middle mb-0">
-                <thead style="background-color: #f8fafc; color: #64748b; font-size: 0.8rem;">
+                <thead style="background-color: #f1f5f9; color: #475569; font-size: 0.82rem;">
                   <tr>
                     <th class="ps-4 py-3 fw-semibold border-0">รหัส</th>
                     <th class="py-3 fw-semibold border-0">ตำแหน่งงาน / บริษัท</th>
@@ -337,27 +337,27 @@
                 </thead>
                 <tbody>
                   <tr v-for="job in filteredJobs" :key="job.id" style="border-color: #f1f5f9;">
-                    <td class="ps-4 text-muted small">#{{ job.id }}</td>
+                    <td class="ps-4 text-muted small fw-semibold">#{{ job.id }}</td>
                     <td class="py-3">
                       <div class="fw-semibold text-dark">{{ job.title }}</div>
                       <div class="text-muted small">{{ job.company_name }}</div>
                     </td>
                     <td>
-                      <span class="badge rounded-3 fw-medium px-2 py-1"
-                        :style="job.job_type === 'full-time' ? 'background-color: #eef2ff; color: #4f46e5;' : job.job_type === 'internship' ? 'background-color: #ecfdf5; color: #059669;' : 'background-color: #fffbeb; color: #d97706;'">
+                      <span class="badge rounded-3 fw-semibold px-2 py-1"
+                        :style="job.job_type === 'full-time' ? 'background-color: #dbeafe; color: #1d4ed8;' : job.job_type === 'internship' ? 'background-color: #dcfce7; color: #15803d;' : 'background-color: #fef3c7; color: #b45309;'">
                         {{ job.job_type === 'full-time' ? 'งานประจำ' : job.job_type === 'internship' ? 'นักศึกษาฝึกงาน' : 'พาร์ทไทม์' }}
                       </span>
                     </td>
                     <td class="text-secondary small">{{ job.location }}</td>
                     <td>
                       <button @click="toggleStatus(job)" class="btn btn-sm rounded-3 px-3 fw-semibold border"
-                        :style="job.status === 'open' ? 'background-color: #ecfdf5; color: #059669; border-color: #a7f3d0 !important;' : 'background-color: #f1f5f9; color: #64748b; border-color: #e2e8f0 !important;'">
+                        :style="job.status === 'open' ? 'background-color: #dcfce7; color: #15803d; border-color: #86efac !important;' : 'background-color: #f1f5f9; color: #64748b; border-color: #cbd5e1 !important;'">
                         {{ job.status === 'open' ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร' }}
                       </button>
                     </td>
                     <td class="pe-4 text-end">
                       <div class="btn-group btn-group-sm">
-                        <router-link :to="'/jobs/' + job.id" class="btn btn-light border text-secondary" title="ดูรายละเอียด"><i class="bi bi-eye"></i></router-link>
+                        <router-link :to="'/jobs/' + job.id" class="btn btn-light border text-primary" title="ดูรายละเอียด"><i class="bi bi-eye"></i></router-link>
                         <button @click="openEditModal(job)" class="btn btn-light border text-secondary" title="แก้ไข"><i class="bi bi-pencil"></i></button>
                         <button @click="deleteJob(job.id)" class="btn btn-light border text-danger" title="ลบ"><i class="bi bi-trash"></i></button>
                       </div>
@@ -374,35 +374,35 @@
 
         <!-- ================= TAB 3: APPLICATIONS ================= -->
         <div v-if="activeTab === 'applications'">
-          <div class="bg-white p-3 rounded-4 border shadow-sm mb-3" style="border-color: #e2e8f0 !important;">
+          <div class="bg-white p-3 rounded-4 border shadow-sm mb-3" style="border-color: #bfdbfe !important;">
             <div class="row g-2 align-items-center">
               <div class="col-md-5">
                 <div class="input-group">
-                  <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                  <span class="input-group-text bg-transparent border-end-0 text-primary"><i class="bi bi-search"></i></span>
                   <input v-model="appSearchQuery" type="text" class="form-control border-start-0" placeholder="ค้นหาชื่อผู้สมัคร, อีเมล หรือตำแหน่งงาน...">
                 </div>
               </div>
               <div class="col-md-7 d-flex flex-wrap justify-content-md-end gap-1">
-                <button @click="appFilterStatus = 'all'" class="btn btn-sm rounded-3 px-3" :style="appFilterStatus === 'all' ? 'background-color: #0f172a; color: #fff;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="appFilterStatus = 'all'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'all' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1e3a8a;'">
                   ทั้งหมด ({{ applications.length }})
                 </button>
-                <button @click="appFilterStatus = 'pending'" class="btn btn-sm rounded-3 px-3" :style="appFilterStatus === 'pending' ? 'background-color: #fffbeb; color: #d97706; font-weight: 600;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="appFilterStatus = 'pending'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'pending' ? 'background-color: #d97706; color: #fff;' : 'background-color: #fffbeb; color: #b45309;'">
                   รอตรวจสอบ ({{ pendingCount }})
                 </button>
-                <button @click="appFilterStatus = 'accepted'" class="btn btn-sm rounded-3 px-3" :style="appFilterStatus === 'accepted' ? 'background-color: #ecfdf5; color: #059669; font-weight: 600;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="appFilterStatus = 'accepted'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'accepted' ? 'background-color: #16a34a; color: #fff;' : 'background-color: #f0fdf4; color: #15803d;'">
                   ผ่านคัดเลือก ({{ acceptedCount }})
                 </button>
-                <button @click="appFilterStatus = 'rejected'" class="btn btn-sm rounded-3 px-3" :style="appFilterStatus === 'rejected' ? 'background-color: #fef2f2; color: #dc2626; font-weight: 600;' : 'background-color: #f8fafc; color: #64748b;'">
+                <button @click="appFilterStatus = 'rejected'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'rejected' ? 'background-color: #dc2626; color: #fff;' : 'background-color: #fef2f2; color: #b91c1c;'">
                   ไม่ผ่านคัดเลือก ({{ rejectedCount }})
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="bg-white rounded-4 border shadow-sm overflow-hidden" style="border-color: #e2e8f0 !important;">
+          <div class="bg-white rounded-4 border shadow-sm overflow-hidden" style="border-color: #bfdbfe !important;">
             <div class="table-responsive">
               <table class="table align-middle mb-0">
-                <thead style="background-color: #f8fafc; color: #64748b; font-size: 0.8rem;">
+                <thead style="background-color: #f1f5f9; color: #475569; font-size: 0.82rem;">
                   <tr>
                     <th class="ps-4 py-3 fw-semibold border-0">ผู้สมัคร</th>
                     <th class="py-3 fw-semibold border-0">ตำแหน่งที่สมัคร</th>
@@ -421,7 +421,7 @@
                       <div class="text-muted small">{{ app.company_name }}</div>
                     </td>
                     <td class="py-3">
-                      <a v-if="app.resume_url" :href="app.resume_url" target="_blank" class="btn btn-sm btn-light border rounded-3 px-3 text-secondary">
+                      <a v-if="app.resume_url" :href="app.resume_url" target="_blank" class="btn btn-sm rounded-3 px-3 fw-medium" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
                         <i class="bi bi-file-earmark-pdf text-danger me-1"></i> ดูเอกสาร
                       </a>
                       <span v-else class="text-muted small">-</span>
@@ -454,8 +454,8 @@
     <div v-if="showModal" class="modal d-block" tabindex="-1" style="background: rgba(15, 23, 42, 0.45);">
       <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content border-0 rounded-4 shadow">
-          <div class="modal-header border-bottom px-4 py-3">
-            <h5 class="modal-title fw-bold text-dark">{{ isEditing ? 'แก้ไขประกาศรับสมัครงาน' : 'ลงประกาศรับสมัครงานใหม่' }}</h5>
+          <div class="modal-header border-bottom px-4 py-3" style="background-color: #eff6ff;">
+            <h5 class="modal-title fw-bold" style="color: #1e3a8a;">{{ isEditing ? 'แก้ไขประกาศรับสมัครงาน' : 'ลงประกาศรับสมัครงานใหม่' }}</h5>
             <button type="button" class="btn-close" @click="showModal = false"></button>
           </div>
           <form @submit.prevent="saveJob">
@@ -493,7 +493,7 @@
             </div>
             <div class="modal-footer border-top px-4 py-3">
               <button type="button" class="btn btn-light border" @click="showModal = false">ยกเลิก</button>
-              <button type="submit" class="btn text-white px-4 fw-medium" style="background-color: #4f46e5;">บันทึกข้อมูล</button>
+              <button type="submit" class="btn text-white px-4 fw-semibold" style="background-color: #1d4ed8;">บันทึกข้อมูล</button>
             </div>
           </form>
         </div>
@@ -551,9 +551,9 @@ const normalizeStatus = (status) => {
 };
 
 const softStatusStyle = (status) => {
-  if (status === 'accepted') return 'background-color: #ecfdf5; color: #059669; border-color: #a7f3d0 !important;';
-  if (status === 'rejected') return 'background-color: #fef2f2; color: #dc2626; border-color: #fecaca !important;';
-  return 'background-color: #fffbeb; color: #d97706; border-color: #fde68a !important;';
+  if (status === 'accepted') return 'background-color: #dcfce7; color: #15803d; border-color: #86efac !important;';
+  if (status === 'rejected') return 'background-color: #fee2e2; color: #b91c1c; border-color: #fca5a5 !important;';
+  return 'background-color: #fef3c7; color: #b45309; border-color: #fcd34d !important;';
 };
 
 const filteredJobs = computed(() => {
