@@ -636,7 +636,7 @@ const filteredApplications = computed(() => {
 const fetchData = async () => {
   try {
     const [jobsRes, appsRes] = await Promise.all([
-      api.get('/jobs'),
+      api.get('/jobs', { params: { all: true, status: 'all' } }),
       api.get('/applications')
     ]);
     jobs.value = jobsRes.data;
