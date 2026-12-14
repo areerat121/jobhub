@@ -226,7 +226,7 @@ onMounted(() => {
       </div>
     </section>
     <!-- How It Works Section (เต็มความกว้างใต้แบนเนอร์ เหนือกล่องค้นหา) -->
-    <div class="container mt-4 mb-3">
+    <div class="container mt-4 pt-2 mb-4">
       <div class="row g-3">
         <div class="col-md-4">
           <div class="h-100 p-4 rounded-4 border bg-white position-relative step-card shadow-sm" style="border-color: #e2e8f0 !important;">
@@ -278,7 +278,7 @@ onMounted(() => {
 
 
     <!-- Floating Search & Filter Box -->
-    <div class="container" style="margin-top: -28px;">
+    <div class="container" style="">
       <div class="card border shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border-color: #e2e8f0 !important;">
         <div class="row g-2 align-items-center">
           <div class="col-md-6">
