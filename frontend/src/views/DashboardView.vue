@@ -132,7 +132,7 @@
           </div>
         </div>
 
-        <!-- Search & Category Filter Toolbar -->
+        <!-- Jobs Search & Category Filter Toolbar -->
         <div v-if="activeTab === 'jobs'" class="bg-white p-3 rounded-4 border shadow-sm mb-3">
           <div class="row g-2 align-items-center">
             <div class="col-md-5">
@@ -208,6 +208,32 @@
           </div>
         </div>
 
+        <!-- Applications Search & Status Filter Toolbar -->
+        <div v-if="activeTab === 'applications'" class="bg-white p-3 rounded-4 border shadow-sm mb-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input v-model="appSearchQuery" type="text" class="form-control bg-light border-start-0" placeholder="ค้นหาชื่อผู้สมัคร, อีเมล หรือตำแหน่งงาน...">
+              </div>
+            </div>
+            <div class="col-md-7 d-flex flex-wrap justify-content-md-end gap-1">
+              <button @click="appFilterStatus = 'all'" class="btn btn-sm rounded-pill px-3" :class="appFilterStatus === 'all' ? 'btn-dark' : 'btn-light text-secondary'">
+                ทั้งหมด ({{ applications.length }})
+              </button>
+              <button @click="appFilterStatus = 'pending'" class="btn btn-sm rounded-pill px-3" :class="appFilterStatus === 'pending' ? 'btn-warning text-dark fw-semibold' : 'btn-light text-secondary'">
+                รอตรวจสอบ ({{ applications.filter(a => a.status !== 'accepted' && a.status !== 'rejected').length }})
+              </button>
+              <button @click="appFilterStatus = 'accepted'" class="btn btn-sm rounded-pill px-3" :class="appFilterStatus === 'accepted' ? 'btn-success' : 'btn-light text-secondary'">
+                ผ่านการคัดเลือก ({{ applications.filter(a => a.status === 'accepted').length }})
+              </button>
+              <button @click="appFilterStatus = 'rejected'" class="btn btn-sm rounded-pill px-3" :class="appFilterStatus === 'rejected' ? 'btn-danger' : 'btn-light text-secondary'">
+                ไม่ผ่านการคัดเลือก ({{ applications.filter(a => a.status === 'rejected').length }})
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Applications Table -->
         <div v-if="activeTab === 'applications'" class="bg-white rounded-4 border shadow-sm overflow-hidden">
           <div class="table-responsive">
@@ -217,12 +243,12 @@
                   <th class="ps-4 py-3">ผู้สมัคร</th>
                   <th class="py-3">ตำแหน่งที่สมัคร</th>
                   <th class="py-3">Resume / เอกสาร</th>
-                  <th class="py-3">สถานะ</th>
-                  <th class="pe-4 py-3 text-end">อัปเดตสถานะ</th>
+                  <th class="py-3">สถานะปัจจุบัน</th>
+                  <th class="pe-4 py-3 text-end">เปลี่ยนสถานะ</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="app in applications" :key="app.id">
+                <tr v-for="app in filteredApplications" :key="app.id">
                   <td class="ps-4">
                     <div class="fw-bold text-dark">{{ app.applicant_name || app.full_name || 'ผู้สมัคร #' + app.user_id }}</div>
                     <div class="text-muted small">{{ app.applicant_email || app.email }}</div>
@@ -244,14 +270,19 @@
                     </span>
                   </td>
                   <td class="pe-4 text-end">
-                    <div class="btn-group btn-group-sm">
-                      <button @click="updateAppStatus(app.id, 'accepted')" class="btn btn-outline-success">นัดสัมภาษณ์ / รับเข้าทำงาน</button>
-                      <button @click="updateAppStatus(app.id, 'rejected')" class="btn btn-outline-danger">ปฏิเสธ</button>
-                    </div>
+                    <select
+                      :value="app.status === 'accepted' || app.status === 'rejected' ? app.status : 'pending'"
+                      @change="updateAppStatus(app.id, $event.target.value)"
+                      class="form-select form-select-sm d-inline-block w-auto rounded-3 fw-semibold"
+                    >
+                      <option value="pending">รอตรวจสอบ</option>
+                      <option value="accepted">ผ่านการคัดเลือก / นัดสัมภาษณ์</option>
+                      <option value="rejected">ไม่ผ่านการคัดเลือก</option>
+                    </select>
                   </td>
                 </tr>
-                <tr v-if="applications.length === 0">
-                  <td colspan="5" class="text-center py-5 text-muted">ยังไม่มีรายการใบสมัครงานในระบบ</td>
+                <tr v-if="filteredApplications.length === 0">
+                  <td colspan="5" class="text-center py-5 text-muted">ไม่พบรายการใบสมัครงานที่ตรงกับเงื่อนไข</td>
                 </tr>
               </tbody>
             </table>
@@ -315,6 +346,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
+
 const api = axios.create({ baseURL: 'http://localhost:5090/api' });
 api.interceptors.request.use(cfg => {
   const token = localStorage.getItem('token') || JSON.parse(localStorage.getItem('auth') || '{}')?.token;
@@ -325,8 +357,12 @@ api.interceptors.request.use(cfg => {
 const activeTab = ref('jobs');
 const jobs = ref([]);
 const applications = ref([]);
+
 const searchQuery = ref('');
 const filterType = ref('all');
+
+const appSearchQuery = ref('');
+const appFilterStatus = ref('all');
 
 const showModal = ref(false);
 const isEditing = ref(false);
@@ -349,6 +385,26 @@ const filteredJobs = computed(() => {
       (j.company_name || '').toLowerCase().includes(q) ||
       (j.location || '').toLowerCase().includes(q);
     return matchType && matchText;
+  });
+});
+
+const filteredApplications = computed(() => {
+  return applications.value.filter(a => {
+    const isAccepted = a.status === 'accepted';
+    const isRejected = a.status === 'rejected';
+    const isPending = !isAccepted && !isRejected;
+    const matchStatus =
+      appFilterStatus.value === 'all' ||
+      (appFilterStatus.value === 'pending' && isPending) ||
+      (appFilterStatus.value === 'accepted' && isAccepted) ||
+      (appFilterStatus.value === 'rejected' && isRejected);
+    const q = appSearchQuery.value.toLowerCase().trim();
+    const matchText = !q ||
+      (a.applicant_name || a.full_name || '').toLowerCase().includes(q) ||
+      (a.applicant_email || a.email || '').toLowerCase().includes(q) ||
+      (a.job_title || '').toLowerCase().includes(q) ||
+      (a.company_name || '').toLowerCase().includes(q);
+    return matchStatus && matchText;
   });
 });
 
