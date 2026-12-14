@@ -50,7 +50,12 @@ const handleSubmit = async () => {
       isRegister.value = false;
     } else {
       await authStore.login(form.value.username, form.value.password);
-      router.push('/');
+      const userRole = authStore.user?.role;
+      if (['SuperAdmin', 'Admin', 'staff'].includes(userRole)) {
+        router.push('/dashboard');
+      } else {
+        router.push('/');
+      }
     }
   } catch (err) {
     alert(err.response?.data?.message || 'ข้อมูลไม่ถูกต้อง');

@@ -141,7 +141,91 @@ onMounted(() => {
       <i class="bi bi-arrow-left me-1"></i>กลับหน้ารวมประกาศงาน
     </router-link>
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-      <div>
+      <!-- SuperAdmin Executive KPI Command Center -->
+    <div class="mb-4 p-4 rounded-4 text-white shadow-sm" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); font-size: 0.75rem;">
+            <i class="bi bi-shield-lock-fill me-1 text-warning"></i> ศูนย์ควบคุมผู้ดูแลระบบ (SuperAdmin Command Center)
+          </span>
+          <h3 class="fw-bold mb-1">ภาพรวมระบบ JobHub Platform</h3>
+          <p class="mb-0 text-white-50" style="font-size: 0.88rem;">บริหารจัดการประกาศรับสมัครงาน คัดกรองผู้สมัคร และกำหนดสิทธิ์ผู้ใช้งานในที่เดียว</p>
+        </div>
+        <div class="d-flex gap-2">
+          <router-link to="/users" class="btn btn-light fw-semibold rounded-3 px-3 py-2 shadow-sm" style="font-size: 0.85rem;">
+            <i class="bi bi-people-fill text-primary me-1"></i> จัดการผู้ใช้งาน & สิทธิ์
+          </router-link>
+          <router-link to="/" class="btn btn-outline-light rounded-3 px-3 py-2" style="font-size: 0.85rem;">
+            <i class="bi bi-eye me-1"></i> ดูหน้าเว็บฝั่งผู้สมัคร
+          </router-link>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="p-3 rounded-4 h-100" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.18);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="text-white-50" style="font-size: 0.8rem;">ตำแหน่งงานทั้งหมด</span>
+              <span class="rounded-3 d-flex align-items-center justify-content-center bg-primary bg-opacity-50" style="width: 32px; height: 32px;">
+                <i class="bi bi-briefcase-fill text-white"></i>
+              </span>
+            </div>
+            <div class="fs-3 fw-bold">{{ jobs.length }} <span class="fs-6 fw-normal text-white-50">ตำแหน่ง</span></div>
+            <div class="mt-1 text-info" style="font-size: 0.75rem;">
+              <i class="bi bi-check-circle-fill me-1"></i>เปิดรับสมัคร {{ jobs.filter(j => j.status === 'open').length }} ตำแหน่ง
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="p-3 rounded-4 h-100" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.18);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="text-white-50" style="font-size: 0.8rem;">ใบสมัครงานในระบบ</span>
+              <span class="rounded-3 d-flex align-items-center justify-content-center bg-success bg-opacity-50" style="width: 32px; height: 32px;">
+                <i class="bi bi-file-earmark-person-fill text-white"></i>
+              </span>
+            </div>
+            <div class="fs-3 fw-bold">{{ applications.length }} <span class="fs-6 fw-normal text-white-50">รายการ</span></div>
+            <div class="mt-1 text-warning" style="font-size: 0.75rem;">
+              <i class="bi bi-hourglass-split me-1"></i>รอตรวจสอบ {{ applications.filter(a => a.status === 'pending').length }} รายการ
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="p-3 rounded-4 h-100" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.18);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="text-white-50" style="font-size: 0.8rem;">สัดส่วนประเภทงาน</span>
+              <span class="rounded-3 d-flex align-items-center justify-content-center bg-info bg-opacity-50" style="width: 32px; height: 32px;">
+                <i class="bi bi-pie-chart-fill text-white"></i>
+              </span>
+            </div>
+            <div class="d-flex flex-wrap gap-1 mt-2">
+              <span class="badge bg-primary">ประจำ {{ jobs.filter(j => j.job_type === 'full-time').length }}</span>
+              <span class="badge bg-success">ฝึกงาน {{ jobs.filter(j => j.job_type === 'internship').length }}</span>
+              <span class="badge bg-warning text-dark">พาร์ทไทม์ {{ jobs.filter(j => j.job_type === 'part-time').length }}</span>
+            </div>
+            <div class="mt-2 text-white-50" style="font-size: 0.74rem;">กระจายครบทุกหมวดหมู่</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="p-3 rounded-4 h-100" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.18);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="text-white-50" style="font-size: 0.8rem;">องค์กร / บริษัทพันธมิตร</span>
+              <span class="rounded-3 d-flex align-items-center justify-content-center bg-warning bg-opacity-50" style="width: 32px; height: 32px;">
+                <i class="bi bi-buildings-fill text-white"></i>
+              </span>
+            </div>
+            <div class="fs-3 fw-bold">{{ new Set(jobs.map(j => j.company_name)).size }} <span class="fs-6 fw-normal text-white-50">แห่ง</span></div>
+            <div class="mt-1 text-success" style="font-size: 0.75rem;">
+              <i class="bi bi-graph-up-arrow me-1"></i>ระบบทำงานปกติ 100%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<div>
         <h3 class="fw-bold mb-1"><i class="bi bi-speedometer2 text-success me-2"></i>ระบบจัดการงานและคัดกรองผู้สมัคร</h3>
         <p class="text-muted mb-0">จัดการตำแหน่งงานที่เปิดรับ และตรวจสอบ Resume ผู้สมัครทั้งหมด</p>
       </div>
