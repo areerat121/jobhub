@@ -14,7 +14,7 @@ const handleLogout = () => {
 <template>
   <div class="d-flex flex-column min-vh-100" style="background-color: #f8fafc; color: #0f172a;">
     <!-- Seamless Light Glass Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top py-3" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0;">
+    <nav v-if="$route.path !== '/dashboard' && $route.path !== '/users'" class="navbar navbar-expand-lg sticky-top py-3" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0;">
       <div class="container">
         <div class="d-flex align-items-center gap-4">
           <router-link class="navbar-brand fw-bold fs-4 d-flex align-items-center me-0" to="/" style="letter-spacing: -0.5px;">
