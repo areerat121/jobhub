@@ -58,7 +58,7 @@
     <!-- Main Content Area -->
     <main class="flex-grow-1 p-3 p-md-4" style="overflow-x: hidden;">
       <div class="container-fluid" style="max-width: 1280px;">
-        <!-- Header -->
+        <!-- Page Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
           <div>
             <h4 class="fw-bold text-dark mb-1">
@@ -158,179 +158,157 @@
           </div>
         </div>
 
-        <!-- Original Tabs & Modals Content -->
-        <div v-if="activeTab === 'jobs'">
-      <div class="text-end mb-3">
-        <button @click="openCreateForm" class="btn btn-success fw-bold">
-          <i class="bi bi-plus-circle me-1"></i>ลงประกาศงานใหม่
-        </button>
-      </div>
-
-      <div v-if="showForm" class="card shadow-sm border-0 p-4 mb-4 bg-light">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="fw-bold mb-0">{{ editingId ? 'แก้ไขประกาศงาน #' + editingId : 'ลงประกาศรับสมัครงานใหม่' }}</h5>
-          <button @click="showForm = false" class="btn-close"></button>
-        </div>
-        <form @submit.prevent="saveJob">
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">ชื่อตำแหน่งงาน *</label>
-              <input v-model="form.title" type="text" class="form-control" required>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">ชื่อบริษัท / หน่วยงาน *</label>
-              <input v-model="form.company_name" type="text" class="form-control" required>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">ประเภทงาน *</label>
-              <select v-model="form.job_type" class="form-select">
-                <option value="full-time">งานประจำ (Full-time)</option>
-                <option value="part-time">งานพาร์ทไทม์ (Part-time)</option>
-                <option value="internship">นักศึกษาฝึกงาน (Internship)</option>
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">สถานที่ปฏิบัติงาน *</label>
-              <input v-model="form.location" type="text" class="form-control" required>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">เงินเดือน / เบี้ยเลี้ยง</label>
-              <input v-model="form.salary_or_allowance" type="text" class="form-control" placeholder="เช่น 25,000 บาท หรือ 300 บาท/วัน">
-            </div>
-            <div class="col-12">
-              <label class="form-label fw-semibold">รายละเอียดงาน *</label>
-              <textarea v-model="form.description" rows="3" class="form-control" required></textarea>
-            </div>
-            <div class="col-12">
-              <label class="form-label fw-semibold">คุณสมบัติผู้สมัคร (Requirements)</label>
-              <textarea v-model="form.requirements" rows="3" class="form-control" placeholder="ระบุวุฒิการศึกษา ทักษะ หรือประสบการณ์ที่ต้องการ..."></textarea>
-            </div>
+        <!-- Jobs Table -->
+        <div v-if="activeTab === 'jobs'" class="bg-white rounded-4 border shadow-sm overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="bg-light text-muted small">
+                <tr>
+                  <th class="ps-4 py-3">ID</th>
+                  <th class="py-3">ตำแหน่งงาน / บริษัท</th>
+                  <th class="py-3">ประเภท</th>
+                  <th class="py-3">สถานที่</th>
+                  <th class="py-3">สถานะ</th>
+                  <th class="pe-4 py-3 text-end">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="job in filteredJobs" :key="job.id">
+                  <td class="ps-4 fw-semibold text-muted">#{{ job.id }}</td>
+                  <td>
+                    <div class="fw-bold text-dark">{{ job.title }}</div>
+                    <div class="text-muted small">{{ job.company_name }}</div>
+                  </td>
+                  <td>
+                    <span class="badge rounded-pill px-3 py-1"
+                      :class="job.job_type === 'full-time' ? 'bg-primary bg-opacity-10 text-primary' : job.job_type === 'internship' ? 'bg-success bg-opacity-10 text-success' : 'bg-warning bg-opacity-25 text-dark'">
+                      {{ job.job_type }}
+                    </span>
+                  </td>
+                  <td class="text-secondary small">{{ job.location }}</td>
+                  <td>
+                    <button @click="toggleStatus(job)" class="btn btn-sm rounded-pill px-3 fw-semibold"
+                      :class="job.status === 'open' ? 'btn-success' : 'btn-secondary'">
+                      {{ job.status === 'open' ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร' }}
+                    </button>
+                  </td>
+                  <td class="pe-4 text-end">
+                    <div class="btn-group btn-group-sm">
+                      <router-link :to="'/jobs/' + job.id" class="btn btn-outline-secondary" title="ดูหน้างาน"><i class="bi bi-eye"></i></router-link>
+                      <button @click="openEditModal(job)" class="btn btn-outline-warning text-dark" title="แก้ไข"><i class="bi bi-pencil"></i> แก้ไข</button>
+                      <button @click="deleteJob(job.id)" class="btn btn-outline-danger" title="ลบ"><i class="bi bi-trash"></i> ลบ</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr v-if="filteredJobs.length === 0">
+                  <td colspan="6" class="text-center py-5 text-muted">ไม่พบตำแหน่งงานที่ตรงกับเงื่อนไขการค้นหา</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="mt-3 d-flex gap-2">
-            <button type="submit" class="btn btn-primary fw-bold">
-              <i class="bi bi-save me-1"></i>{{ editingId ? 'บันทึกการแก้ไข' : 'เผยแพร่ประกาศงาน' }}
-            </button>
-            <button type="button" @click="showForm = false" class="btn btn-outline-secondary">ยกเลิก</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card shadow-sm border-0">
-        <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
-              <tr>
-                <th class="ps-4">ID</th>
-                <th>ตำแหน่งงาน / บริษัท</th>
-                <th>ประเภท</th>
-                <th>สถานที่</th>
-                <th>สถานะ</th>
-                <th class="text-end pe-4">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="job in filteredJobs" :key="job.id">
-                <td class="ps-4 fw-bold">#{{ job.id }}</td>
-                <td>
-                  <div class="fw-bold">{{ job.title }}</div>
-                  <div class="small text-muted">{{ job.company_name }}</div>
-                </td>
-                <td>
-                  <span class="badge" :class="job.job_type === 'internship' ? 'bg-success' : 'bg-info text-dark'">
-                    {{ job.job_type }}
-                  </span>
-                </td>
-                <td>{{ job.location }}</td>
-                <td>
-                  <button
-                    @click="toggleStatus(job)"
-                    class="btn btn-sm"
-                    :class="job.status === 'open' ? 'btn-success' : 'btn-secondary'"
-                  >
-                    {{ job.status === 'open' ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร' }}
-                  </button>
-                </td>
-                <td class="text-end pe-4">
-                  <router-link :to="`/jobs/${job.id}`" class="btn btn-sm btn-outline-primary me-1" title="ดูหน้างาน">
-                    <i class="bi bi-eye"></i>
-                  </router-link>
-                  <button @click="openEditForm(job)" class="btn btn-sm btn-outline-warning me-1" title="แก้ไข">
-                    <i class="bi bi-pencil"></i> แก้ไข
-                  </button>
-                  <button @click="deleteJob(job)" class="btn btn-sm btn-outline-danger" title="ลบ">
-                    <i class="bi bi-trash"></i> ลบ
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
         </div>
-      </div>
-    </div>
 
-    <!-- แท็บที่ 2: จัดการใบสมัครงาน (ATS) -->
-    <div v-if="activeTab === 'applications'" class="card shadow-sm border-0">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="table-light">
-            <tr>
-              <th class="ps-4">ผู้สมัคร</th>
-              <th>ตำแหน่งที่สมัคร</th>
-              <th>ข้อความแนะนำตัว</th>
-              <th>ไฟล์ Resume</th>
-              <th>สถานะปัจจุบัน</th>
-              <th class="pe-4" style="width: 190px;">เปลี่ยนผลการพิจารณา</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="app in applications" :key="app.id">
-              <td class="ps-4">
-                <div class="fw-bold">{{ app.applicant_name }}</div>
-                <div class="small text-muted">{{ app.applicant_email }}</div>
-                <div v-if="app.phone" class="small text-primary fw-semibold mt-1">
-                  <i class="bi bi-telephone-fill me-1"></i>{{ app.phone }}
-                </div>
-              </td>
-              <td>
-                <div class="fw-semibold">{{ app.job_title }}</div>
-                <div class="small text-muted">{{ app.company_name }}</div>
-              </td>
-              <td class="small" style="max-width: 240px;">{{ app.cover_letter || '-' }}</td>
-              <td>
-                <a
-                  :href="`http://localhost:5090${app.resume_url}`"
-                  target="_blank"
-                  class="btn btn-sm btn-outline-primary"
-                >
-                  <i class="bi bi-file-earmark-pdf me-1"></i>ดู Resume
-                </a>
-              </td>
-              <td>
-                <span class="badge" :class="appStatusBadge(app.status)">{{ app.status }}</span>
-              </td>
-              <td class="pe-4">
-                <select
-                  class="form-select form-select-sm"
-                  :value="app.status"
-                  @change="updateAppStatus(app, $event.target.value)"
-                >
-                  <option value="pending">รอพิจารณา (pending)</option>
-                  <option value="interview">นัดสัมภาษณ์ (interview)</option>
-                  <option value="accepted">ผ่านการคัดเลือก (accepted)</option>
-                  <option value="rejected">ไม่ผ่านการคัดเลือก (rejected)</option>
-                </select>
-              </td>
-            </tr>
-            <tr v-if="applications.length === 0">
-              <td colspan="6" class="text-center py-5 text-muted">ยังไม่มีผู้ยื่นใบสมัครงานในระบบ</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  
+        <!-- Applications Table -->
+        <div v-if="activeTab === 'applications'" class="bg-white rounded-4 border shadow-sm overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="bg-light text-muted small">
+                <tr>
+                  <th class="ps-4 py-3">ผู้สมัคร</th>
+                  <th class="py-3">ตำแหน่งที่สมัคร</th>
+                  <th class="py-3">Resume / เอกสาร</th>
+                  <th class="py-3">สถานะ</th>
+                  <th class="pe-4 py-3 text-end">อัปเดตสถานะ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="app in applications" :key="app.id">
+                  <td class="ps-4">
+                    <div class="fw-bold text-dark">{{ app.applicant_name || app.full_name || 'ผู้สมัคร #' + app.user_id }}</div>
+                    <div class="text-muted small">{{ app.applicant_email || app.email }}</div>
+                  </td>
+                  <td>
+                    <div class="fw-semibold text-dark">{{ app.job_title }}</div>
+                    <div class="text-muted small">{{ app.company_name }}</div>
+                  </td>
+                  <td>
+                    <a v-if="app.resume_url" :href="app.resume_url" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                      <i class="bi bi-file-earmark-pdf me-1"></i> เปิดดู Resume
+                    </a>
+                    <span v-else class="text-muted small">- ไม่มีไฟล์แนบ -</span>
+                  </td>
+                  <td>
+                    <span class="badge rounded-pill px-3 py-1"
+                      :class="app.status === 'accepted' ? 'bg-success' : app.status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark'">
+                      {{ app.status === 'accepted' ? 'ผ่านการคัดเลือก' : app.status === 'rejected' ? 'ไม่ผ่านการคัดเลือก' : 'รอตรวจสอบ' }}
+                    </span>
+                  </td>
+                  <td class="pe-4 text-end">
+                    <div class="btn-group btn-group-sm">
+                      <button @click="updateAppStatus(app.id, 'accepted')" class="btn btn-outline-success">นัดสัมภาษณ์ / รับเข้าทำงาน</button>
+                      <button @click="updateAppStatus(app.id, 'rejected')" class="btn btn-outline-danger">ปฏิเสธ</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr v-if="applications.length === 0">
+                  <td colspan="5" class="text-center py-5 text-muted">ยังไม่มีรายการใบสมัครงานในระบบ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </main>
+
+    <!-- Create / Edit Job Modal -->
+    <div v-if="showModal" class="modal d-block" tabindex="-1" style="background: rgba(15, 23, 42, 0.55);">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+          <div class="modal-header border-bottom px-4 py-3">
+            <h5 class="modal-title fw-bold">{{ isEditing ? 'แก้ไขประกาศรับสมัครงาน' : 'ลงประกาศรับสมัครงานใหม่' }}</h5>
+            <button type="button" class="btn-close" @click="showModal = false"></button>
+          </div>
+          <form @submit.prevent="saveJob">
+            <div class="modal-body p-4">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold small">ชื่อตำแหน่งงาน</label>
+                  <input v-model="jobForm.title" type="text" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold small">ชื่อบริษัท / องค์กร</label>
+                  <input v-model="jobForm.company_name" type="text" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold small">ประเภทงาน</label>
+                  <select v-model="jobForm.job_type" class="form-select" required>
+                    <option value="full-time">งานประจำ (Full-time)</option>
+                    <option value="internship">นักศึกษาฝึกงาน (Internship)</option>
+                    <option value="part-time">พาร์ทไทม์ (Part-time)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold small">สถานที่ปฏิบัติงาน</label>
+                  <input v-model="jobForm.location" type="text" class="form-control" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold small">รายละเอียดงาน</label>
+                  <textarea v-model="jobForm.description" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold small">คุณสมบัติผู้สมัคร</label>
+                  <textarea v-model="jobForm.requirements" class="form-control" rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer border-top px-4 py-3">
+              <button type="button" class="btn btn-light" @click="showModal = false">ยกเลิก</button>
+              <button type="submit" class="btn btn-primary px-4 fw-semibold">บันทึกข้อมูล</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script setup>
