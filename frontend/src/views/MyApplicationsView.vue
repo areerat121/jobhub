@@ -26,7 +26,7 @@ const statusInfo = (status) => {
     case 'interview': return { label: 'นัดสัมภาษณ์', class: 'bg-warning text-dark' };
     case 'accepted': return { label: 'ผ่านการคัดเลือก', class: 'bg-success' };
     case 'rejected': return { label: 'ไม่ผ่านการคัดเลือก', class: 'bg-danger' };
-    default: return { label: 'รอพิจารณา', class: 'bg-secondary' };
+    default: return { label: 'รอตรวจสอบ', class: 'bg-secondary' };
   }
 };
 
@@ -77,7 +77,7 @@ onMounted(fetchMyApps);
                   target="_blank"
                   class="btn btn-sm btn-outline-primary"
                 >
-                  <i class="bi bi-file-earmark-pdf me-1"></i>เปิดดู Resume
+                  <i class="bi bi-file-earmark-pdf me-1"></i><span class="text-nowrap"><span class="text-nowrap">เปิดดู Resume</span></span>
                 </a>
               </td>
               <td class="small text-muted">{{ new Date(app.applied_at).toLocaleDateString('th-TH') }}</td>

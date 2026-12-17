@@ -281,6 +281,7 @@
                         :style="softStatusStyle(app.status)"
                       >
                         <option value="pending" style="background: #fff; color: #0f172a;">รอตรวจสอบ</option>
+                        <option value="interview" style="background: #fff; color: #0f172a;">นัดสัมภาษณ์</option>
                         <option value="accepted" style="background: #fff; color: #0f172a;">ผ่านการคัดเลือก</option>
                         <option value="rejected" style="background: #fff; color: #0f172a;">ไม่ผ่านการคัดเลือก</option>
                       </select>
@@ -432,6 +433,9 @@
                 <button @click="appFilterStatus = 'pending'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'pending' ? 'background-color: #d97706; color: #fff;' : 'background-color: #fffbeb; color: #b45309;'">
                   รอตรวจสอบ ({{ pendingCount }})
                 </button>
+                <button @click="appFilterStatus = 'interview'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'interview' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #eff6ff; color: #1d4ed8;'">
+                  นัดสัมภาษณ์ ({{ interviewCount }})
+                </button>
                 <button @click="appFilterStatus = 'accepted'" class="btn btn-sm rounded-3 px-3 fw-medium" :style="appFilterStatus === 'accepted' ? 'background-color: #16a34a; color: #fff;' : 'background-color: #f0fdf4; color: #15803d;'">
                   ผ่านคัดเลือก ({{ acceptedCount }})
                 </button>
@@ -477,6 +481,7 @@
                         :style="softStatusStyle(app.status)"
                       >
                         <option value="pending" style="background: #fff; color: #0f172a;">รอตรวจสอบ</option>
+                        <option value="interview" style="background: #fff; color: #0f172a;">นัดสัมภาษณ์</option>
                         <option value="accepted" style="background: #fff; color: #0f172a;">ผ่านการคัดเลือก</option>
                         <option value="rejected" style="background: #fff; color: #0f172a;">ไม่ผ่านการคัดเลือก</option>
                       </select>
@@ -590,16 +595,18 @@ const partTimeCount = computed(() => jobs.value.filter(j => j.job_type === 'part
 
 const acceptedCount = computed(() => applications.value.filter(a => a.status === 'accepted').length);
 const rejectedCount = computed(() => applications.value.filter(a => a.status === 'rejected').length);
-const pendingCount = computed(() => applications.value.filter(a => a.status !== 'accepted' && a.status !== 'rejected').length);
+const interviewCount = computed(() => applications.value.filter(a => a.status === 'interview').length);
+const pendingCount = computed(() => applications.value.filter(a => !['accepted', 'rejected', 'interview'].includes(a.status)).length);
 
 const normalizeStatus = (status) => {
-  if (status === 'accepted' || status === 'rejected') return status;
+  if (status === 'accepted' || status === 'rejected' || status === 'interview') return status;
   return 'pending';
 };
 
 const softStatusStyle = (status) => {
   if (status === 'accepted') return 'background-color: #dcfce7; color: #15803d; border-color: #86efac !important;';
   if (status === 'rejected') return 'background-color: #fee2e2; color: #b91c1c; border-color: #fca5a5 !important;';
+  if (status === 'interview') return 'background-color: #dbeafe; color: #1d4ed8; border-color: #93c5fd !important;';
   return 'background-color: #fef3c7; color: #b45309; border-color: #fcd34d !important;';
 };
 
