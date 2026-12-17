@@ -6,8 +6,9 @@ const { verifyToken, authorizeRoles } = require('../middleware/auth.middleware')
 // ดึงประกาศงานที่เปิดรับสมัครทั้งหมด (Public)
 router.get('/', async (req, res) => {
   try {
-    const { type, search } = req.query;
-    let query = "SELECT j.*, u.full_name AS creator_name FROM jobs j JOIN users u ON j.created_by = u.id WHERE j.status = 'open'";
+    const { type, search, all, status } = req.query;
+    const showAll = all === 'true' || status === 'all';
+    let query = "SELECT j.*, u.full_name AS creator_name FROM jobs j JOIN users u ON j.created_by = u.id WHERE " + (showAll ? "1=1" : "j.status = 'open'");
     const params = [];
 
     if (type) {
