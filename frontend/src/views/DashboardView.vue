@@ -30,7 +30,7 @@
             class="btn text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 border-0"
             :style="activeTab === 'jobs' ? 'background-color: #2563eb; color: #ffffff; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);' : 'color: #dbeafe; background: transparent; font-weight: 500;'"
           >
-            <span><i class="bi bi-briefcase-fill me-2"></i>ประกาศรับสมัครงาน</span>
+            <span class="text-nowrap"><i class="bi bi-briefcase-fill me-2"></i>ประกาศรับสมัครงาน</span>
             <span class="badge rounded-pill" :style="activeTab === 'jobs' ? 'background-color: #ffffff; color: #1d4ed8;' : 'background-color: rgba(255,255,255,0.15); color: #ffffff;'">{{ jobs.length }}</span>
           </button>
 
@@ -104,7 +104,7 @@
               <button @click="activeTab = 'applications'" class="btn btn-sm" :style="activeTab === 'applications' ? 'background-color: #1d4ed8; color: #fff;' : 'background-color: #fff; color: #1e3a8a; border: 1px solid #bfdbfe;'">ใบสมัคร</button>
             </div>
 
-            <button @click="openCreateModal" class="btn text-white fw-semibold rounded-3 px-3 py-2 shadow-sm" style="background-color: #1d4ed8; font-size: 0.9rem;">
+            <button v-if="activeTab !== 'applications'" @click="openCreateModal" class="btn text-white fw-semibold rounded-3 px-3 py-2 shadow-sm" style="background-color: #1d4ed8; font-size: 0.9rem;">
               <i class="bi bi-plus-lg me-1"></i> ลงประกาศงานใหม่
             </button>
           </div>
@@ -112,7 +112,7 @@
 
         <!-- 4 KPI Cards with Blue Borders -->
         <div class="row g-3 mb-4">
-          <div class="col-6 col-xl-3">
+          <div v-if="activeTab !== 'applications'" class="col-6 col-xl-3">
             <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="small fw-semibold" style="color: #475569;">งานที่เปิดรับสมัคร</span>
@@ -148,7 +148,7 @@
             </div>
           </div>
 
-          <div class="col-6 col-xl-3">
+          <div v-if="activeTab !== 'applications'" class="col-6 col-xl-3">
             <div class="bg-white p-4 rounded-4 border shadow-sm h-100" style="border-color: #bfdbfe !important;">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="small fw-semibold" style="color: #475569;">องค์กรที่ร่วมประกาศ</span>
