@@ -31,6 +31,10 @@ const toggleSaveJob = (jobId) => {
 
 const isJobSaved = (jobId) => savedJobIds.value.includes(Number(jobId));
 
+const validSavedCount = computed(() =>
+  allJobs.value.filter(job => savedJobIds.value.includes(Number(job.id))).length
+);
+
 const fetchJobs = async () => {
   loading.value = true;
   try {
@@ -375,7 +379,7 @@ onMounted(() => {
               <i class="bi" :class="showSavedOnly ? 'bi-bookmark-heart-fill' : 'bi-bookmark-heart'"></i>
               <span>งานที่บันทึกไว้</span>
               <span class="badge rounded-pill" :class="showSavedOnly ? 'bg-white text-danger' : 'bg-danger-subtle text-danger'">
-                {{ savedJobIds.length }}
+                {{ validSavedCount }}
               </span>
             </button>
           </div>
